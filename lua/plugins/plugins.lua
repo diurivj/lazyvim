@@ -2,7 +2,7 @@ return {
   {
     "stevearc/oil.nvim",
     opts = {},
-    dependencies = { { "echasnovski/mini.icons", opts = {} } },
+    dependencies = { { "nvim-mini/mini.icons", opts = {} } },
     config = function()
       require("oil").setup({
         default_file_explorer = true,
@@ -13,6 +13,13 @@ return {
       })
       vim.keymap.set("n", "<leader>pv", "<cmd>Oil<cr>", { desc = "Open parent directory" })
       vim.keymap.set("n", "<leader>-", require("oil").toggle_float)
+    end,
+  },
+  {
+    "NMAC427/guess-indent.nvim",
+    opts = {},
+    config = function()
+      require("guess-indent").setup({})
     end,
   },
 }

@@ -1,36 +1,41 @@
 return {
   {
-    "neanias/everforest-nvim",
-    config = function()
-      require("everforest").setup({
-        background = "hard",
-        italics = false,
-        disable_italic_comments = true,
-        transparent_background_level = 2,
-        on_highlights = function(hl)
-          hl.Normal = { bg = "NONE" }
-          hl.NormalFloat = { bg = "NONE" }
-          hl.SignColumn = { bg = "NONE" }
-          hl.EndOfBuffer = { bg = "NONE" }
-        end,
-        sign_column_background = "none",
-        ui_contrast = "low",
-        dim_inactive_windows = false,
-        diagnostic_line_highlight = false,
-        diagnostic_text_highlight = false,
-        diagnostic_virtual_text = "coloured",
-        spell_foreground = false,
-        show_eob = true,
-        float_style = "bright",
-        inlay_hints_background = "none",
-        colours_override = function() end,
-      })
-    end,
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      style = "night", -- storm, moon, night, or day
+      transparent = true,
+      terminal_colors = true,
+      styles = {
+        comments = { italic = false },
+        keywords = { italic = false },
+        functions = { italic = false },
+        variables = { italic = false },
+        sidebars = "transparent",
+        floats = "transparent",
+      },
+      sidebars = { "qf", "help", "terminal", "packer" },
+      day_brightness = 0.3,
+      hide_inactive_statusline = false,
+      dim_inactive = false,
+      lualine_bold = true,
+      on_colors = function()
+        -- You can customize colors here if needed
+      end,
+      on_highlights = function(hl)
+        -- Make certain UI elements transparent
+        hl.NormalFloat = { bg = "none" }
+        hl.FloatBorder = { bg = "none" }
+        hl.TelescopeBorder = { bg = "none" }
+        hl.TelescopeNormal = { bg = "none" }
+      end,
+    },
   },
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "everforest",
+      colorscheme = "tokyonight",
     },
   },
 }
